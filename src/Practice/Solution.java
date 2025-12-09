@@ -1,19 +1,20 @@
 package Practice;
 
-import java.util.Arrays;
+import java.util.HashSet;
 
 class Solution {
-    public int[] solution(int[] array, int[][] commands) {
-        int[] answer = new int[commands.length];
-        int index = 0;
+    public int[] solution(int[] numbers) {
 
-        while (index < commands.length) {
-            for (int[] subArray : commands) {
-                int[] temp = Arrays.copyOfRange(array, subArray[0] - 1, subArray[1]);
-                Arrays.sort(temp);
-                answer[index++] = temp[subArray[2] - 1];
+        HashSet<Integer> answer = new HashSet<>();
+        int right = numbers.length - 1;
+        while (right > 0) {
+            int left = 0;
+            while (left < right) {
+                answer.add(numbers[left] + numbers[right]);
+                left++;
             }
+            right--;
         }
-        return answer;
+        return answer.stream().sorted().mapToInt(Integer::intValue).toArray();
     }
 }
