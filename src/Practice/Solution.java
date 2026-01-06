@@ -1,20 +1,20 @@
 package Practice;
 
 import java.util.HashSet;
+import java.util.List;
 
 class Solution {
-    public int[] solution(int[] numbers) {
+	public static void dfs(List<List<Integer>> graph, int current, boolean[] visited) {
+		// 1. 현재 노드를 방문 처리
+		visited[current] = true;
+		System.out.print(current + " ");
 
-        HashSet<Integer> answer = new HashSet<>();
-        int right = numbers.length - 1;
-        while (right > 0) {
-            int left = 0;
-            while (left < right) {
-                answer.add(numbers[left] + numbers[right]);
-                left++;
-            }
-            right--;
-        }
-        return answer.stream().sorted().mapToInt(Integer::intValue).toArray();
-    }
+		// 2. 현재 노드의 인접 노드들을 확인
+		for (int next : graph.get(current)) {
+			// 3. 미방문 노드를 재귀적으로 방문
+			if (!visited[next]) {
+				dfs(graph, next, visited);
+			}
+		}
+	}
 }
