@@ -1,41 +1,54 @@
 package Practice;
 
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
-
 public class Main {
-	public static void main(String[] args) {
-		// 1. 그래프 초기화
-		List<List<Integer>> graph = new ArrayList<>();
+    public static void main(String[] args) {
+        Solution sol = new Solution();
 
-		// 2. 노드 수 설정
-		int N = 6; // 노드 수 (0 ~ 5)
-		for (int i = 0; i < N; i++) {
-			graph.add(new ArrayList<>()); // 각 노드의 인접 리스트 초기화
-		}
+        // Test Case 1: Reachable
+        int[][] maps1 = {
+            {1,0,1,1,1},
+            {1,0,1,0,1},
+            {1,0,1,1,1},
+            {1,1,1,0,1},
+            {0,0,0,0,1}
+        };
+        int result1 = sol.solution(maps1);
+        System.out.println("Test Case 1 Result: " + result1); // Expected: 11
 
-		// 3. 간선 정보 정의
-		int[][] edges = {
-			{0, 1}, {0, 2}, {0, 5},  // 0과 연결된 간선들
-			{1, 2},                   // 1과 연결된 간선들
-			{2, 3}, {2, 4},          // 2와 연결된 간선들
-			{3, 1}                    // 3과 연결된 간선들
-		};
+        // Test Case 2: Unreachable
+        int[][] maps2 = {
+            {1,0,1,1,1},
+            {1,0,1,0,1},
+            {1,0,1,1,1},
+            {1,1,1,0,0},
+            {0,0,0,0,1}
+        };
+        int result2 = sol.solution(maps2);
+        System.out.println("Test Case 2 Result: " + result2); // Expected: -1
 
-		// 4. 무향 그래프 생성 (양방향 간선 추가)
-		for (int[] edge : edges) {
-			// 각 간선의 양쪽 노드에 서로를 추가
-			graph.get(edge[0]).add(edge[1]);
-			graph.get(edge[1]).add(edge[0]);
-		}
+        // Test Case 3: Another Reachable (smaller map)
+        int[][] maps3 = {
+            {1,1,1},
+            {1,1,1},
+            {1,1,1}
+        };
+        int result3 = sol.solution(maps3);
+        System.out.println("Test Case 3 Result: " + result3); // Expected: 5 (1,1)->(1,2)->(1,3)->(2,3)->(3,3) or similar
 
-		// 5. DFS 실행을 위한 방문 배열 초기화
-		boolean[] visited = new boolean[N];
+        // Test Case 4: Only start and end, with wall
+        int[][] maps4 = {
+                {1,0},
+                {1,1}
+        };
+        int result4 = sol.solution(maps4);
+        System.out.println("Test Case 4 Result: " + result4); // Expected: 3
 
-		// 6. DFS 실행 (0번 노드부터 시작)
-		System.out.print("DFS 방문 순서: ");
-		Solution solution = null;
-		solution.dfs(graph, 0, visited);
-	}
+        // Test Case 5: Blocked from start
+        int[][] maps5 = {
+                {1,0},
+                {0,1}
+        };
+        int result5 = sol.solution(maps5);
+        System.out.println("Test Case 5 Result: " + result5); // Expected: -1
+    }
 }
